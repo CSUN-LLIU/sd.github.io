@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PrismLink</title>
+    <meta name="description" content="PrismLink is an OpenUSD toolkit that bridges DCC software and Unreal Engine, with an AI production assistant.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l12 26H4z' fill='%238627a6'/%3E%3C/svg%3E">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Charis+SIL:wght@400;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div id="progress" aria-hidden="true"></div>
+
+    <nav aria-label="Main">
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+        <div class="nav-links" id="nav-links">
+            <a href="#home">Home</a>
+            <a href="#workflow">Work flow</a>
+            <a href="#futurework">Future work</a>
+            <a href="Documentation.html">Documentation</a>
+            <a href="#contact">Contact us</a>
+            <a href="Team.html" target="_blank" rel="noopener noreferrer" title="Team Members">Meet our team</a>
+           
+        </div>
+    </nav>
+
+    <header id="home">
+        <canvas id="constellation" aria-hidden="true"></canvas>
+        <div class="glow" aria-hidden="true"></div>
+        <div class="content-wrap hero-grid">
+            <div class="hero-text">
+                <h1>PrismLink</h1>
+                <h2>The Bridge Between OpenUSD &amp; Unreal Engine</h2>
+                <p>
+                    PrismLink is a software toolkit in OpenUSD that works seamlessly with Unreal Engine
+                    for artists, animators, designers, and scene directors in real time
+                    with an AI Agent to help with assistance.
+                </p>
+                <div class="actions">
+                    <a class="btn btn-primary" href="#workflow">Explore the toolkit</a>
+                    <a class="btn btn-ghost" href="Team.html" target="_blank" rel="noopener noreferrer">Meet our team</a>
+                </div>
+            </div>
+            <div class="logo-wrap">
+                <img src="images/prismlink image.png" alt="PrismLink logo: a glowing prism" class="profile-img" width="1362" height="1155">
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="workflow">
+            <div class="content-wrap">
+                <h2>Work Flow</h2>
+                <p class="lead">
+                    Create an OpenUSD to Unreal Engine toolkit which gives
+                    the users key features and tools to help them in their production process
+                </p>
+                <h3>Make OpenUSD easier to use as a production bridge between DCC Software</h3>
+
+                <ol class="pipeline" aria-label="Pipeline">
+                    <li><strong>DCC software</strong><span>Where scenes are authored</span></li>
+                    <li><strong>OpenUSD stage</strong><span>The shared scene</span></li>
+                    <li class="hub"><strong>PrismLink</strong><span>Inspect, validate, sync</span></li>
+                    <li><strong>Unreal Engine</strong><span>Real-time result</span></li>
+                </ol>
+
+                <div class="kit">
+                    <div class="kit-head">
+                        <p>Kit includes:</p>
+                        <div class="filters" role="group" aria-label="Filter tools">
+                            <button class="chip active" data-filter="all" aria-pressed="true">All</button>
+                            <button class="chip" data-filter="usd" aria-pressed="false">OpenUSD</button>
+                            <button class="chip" data-filter="unreal" aria-pressed="false">Unreal</button>
+                            <button class="chip" data-filter="ai" aria-pressed="false">AI</button>
+                        </div>
+                    </div>
+                    <ul>
+                        <li data-group="usd">OpenUSD Stage Manager</li>
+                        <li data-group="usd">USD Scene Inspector</li>
+                        <li data-group="usd">USD Property Inspector</li>
+                        <li data-group="usd">USD Validator <span class="tag">Key</span></li>
+                        <li data-group="usd">Auto-Fix Tool</li>
+                        <li data-group="usd">USD Editor</li>
+                        <li data-group="usd">USD Override Layer Manager</li>
+                        <li data-group="usd">Variant Manager</li>
+                        <li data-group="usd">Change Tracker</li>
+                        <li data-group="unreal">Unreal Connector</li>
+                        <li data-group="unreal">Prim &lt;-&gt; Actor Mapping Tool</li>
+                        <li data-group="unreal">USD -&gt; Unreal Synchronizer</li>
+                        <li data-group="unreal">USD / Unreal Comparison Tool</li>
+                        <li data-group="unreal">Synchronization Status</li>
+                        <li data-group="ai">GBT AI Production Assistant</li>
+                        <li data-group="ai">AI Approval / Safety Tool</li>
+                        <li data-group="ai">AI Override Layer</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="futurework">
+            <div class="content-wrap">
+                <h2>Future Work</h2>
+                <h3>Deliverables:</h3>
+                <p>The project will initially focus on Unreal Engine, with the possibility of supporting
+                    software such as Maya, Blender, Cinema 4D, and Houdini in the future.
+                </p>
+                <ul class="targets">
+                    <li class="now">Unreal Engine <span class="tag">Current focus</span></li>
+                    <li>Maya</li>
+                    <li>Blender</li>
+                    <li>Cinema 4D</li>
+                    <li>Houdini</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <canvas id="footer-stars" aria-hidden="true"></canvas>
+        <div class="content-wrap">
+
+            <h2>Let's Keep in Touch!</h2>
+
+            <div class="contact-info">
+                <a href="mailto:prismlink@gmail.com">
+                    <i class="fa-solid fa-envelope"></i> Email
+                </a>
+
+                <a href="https://www.linkedin.com/in/" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-linkedin"></i> LinkedIn
+                </a>
+
+                <a href="https://github.com//" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-github"></i> GitHub     <!--adding FONT AWESOME ICON for GITHUB-->
+                </a>
+            </div>
+
+            <p>Copyright <i class="fa-regular fa-copyright"></i> 2026 by PrismLink Group</p>
+
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
