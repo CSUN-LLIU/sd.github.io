@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Documentation | PrismLink</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l12 26H4z' fill='%238627a6'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Charis+SIL:wght@400;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div id="progress" aria-hidden="true"></div>
+
+    <nav aria-label="Main">
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+        <div class="nav-links" id="nav-links">
+            <a href="index.html#home">Home</a>
+            <a href="index.html#workflow">Work flow</a>
+            <a href="index.html#futurework">Future work</a>
+            <a href="Documentation.html" aria-current="true">Documentation</a>
+            <a href="index.html#contact">Contact us</a>
+            <a href="Team.html" target="_blank" rel="noopener noreferrer" title="Team Members">Meet our team</a>
+        </div>
+    </nav>
+
+    <header class="doc-hero">
+        <canvas id="constellation" aria-hidden="true"></canvas>
+        <div class="glow" aria-hidden="true"></div>
+        <div class="content-wrap">
+            <div class="hero-text">
+                <h1>Documentation</h1>
+                <p>How PrismLink is put together: the system architecture, how the parts talk to each other, the editor interface and the AI safety workflow.</p>
+                <div class="jump" role="navigation" aria-label="On this page">
+                    <a href="#architecture">System architecture</a>
+                    <a href="#uml">UML design</a>
+                    <a href="#ui">Interface &amp; safety</a>
+                    <a href="#pattern">Architectural pattern</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="architecture" class="doc">
+            <div class="content-wrap">
+                <h2>PrismLink System Architecture</h2>
+                <p>The Unreal Engine process (editor and PrismLink plugin) talks to the standalone PrismLink Core Service through a local communication API. The core service connects to the OpenAI API and to persistent data.</p>
+                <figure class="figure">
+                    <button type="button" aria-label="Enlarge the system architecture diagram">
+                        <img src="images/PrismLink_Architecture_Diagram_White.png" alt="PrismLink system architecture: user, Unreal Engine process with the PrismLink plugin, local communication API, PrismLink core service, OpenAI API and persistent data">
+                    </button>
+                    <figcaption>Click the diagram to enlarge it.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="uml" class="doc alt">
+            <div class="content-wrap">
+                <h2>UML System Design</h2>
+                <p>The participants in a PrismLink session: the user, the Unreal plugin, the local API, the core service and the USD stage.</p>
+                <figure class="figure">
+                    <button type="button" aria-label="Enlarge the UML diagram">
+                        <img src="images/User_UML_Diagram.png" alt="UML diagram with the participants User, Unreal Plugin, Local API, Core Service and USD Stage">
+                    </button>
+                    <figcaption>Click the diagram to enlarge it.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="ui" class="doc dark">
+            <div class="content-wrap">
+                <h2>User Interface Design &amp; Safety</h2>
+                <h3>PrismLink UI Design</h3>
+                <figure class="figure shot">
+                    <button type="button" aria-label="Enlarge the editor interface">
+                        <img src="images/PrismLink_Unreal_Editor_Interface.png" alt="PrismLink panel inside the Unreal Editor with scene hierarchy, viewport, property inspector, synchronization status, validation and an AI assistant">
+                    </button>
+                    <figcaption>Note: the image above is AI generated for visual purposes only. The final design is subject to change.</figcaption>
+                </figure>
+
+                <div class="cards">
+                    <article class="glass">
+                        <h3>Planned Unreal Editor Interface</h3>
+                        <ul class="dots">
+                            <li>Main Frontend UI</li>
+                            <li>Stage controls and scene hierarchy &amp; selected object properties</li>
+                            <li>Validation and synchronization diagnostics</li>
+                            <li>AI chat and approval interface</li>
+                        </ul>
+                    </article>
+                    <article class="glass">
+                        <h3>OpenUSD Test Editor</h3>
+                        <ul class="dots">
+                            <li>Basic Front End to help connect the main Backend API</li>
+                            <li>OpenUSD will be the primary Backend API</li>
+                        </ul>
+                    </article>
+                </div>
+
+                <h3>AI Safety Workflow</h3>
+                <ol class="flow">
+                    <li><i class="fa-solid fa-wand-magic-sparkles"></i><span>AI proposes an operation</span></li>
+                    <li><i class="fa-solid fa-shield-halved"></i><span>PrismLink validates the request</span></li>
+                    <li><i class="fa-solid fa-circle-check"></i><span>User approves or rejects the modification</span></li>
+                    <li><i class="fa-solid fa-layer-group"></i><span>Approved changes use non-destructive USD layers</span></li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="pattern" class="doc">
+            <div class="content-wrap">
+                <h2>Architectural Pattern</h2>
+                <h3>Layered, Client-Service Architecture</h3>
+                <div class="layers">
+                    <div class="layer l1" tabindex="0">
+                        <strong>Presentation Layer</strong>
+                        <span>Unreal Editor Plugin &amp; User Interface</span>
+                    </div>
+                    <div class="link" aria-hidden="true"><i class="fa-solid fa-arrows-up-down"></i></div>
+                    <div class="layer l2" tabindex="0">
+                        <strong>Communication Layer</strong>
+                        <span>Local API &middot; JSON Requests &amp; Responses</span>
+                    </div>
+                    <div class="link" aria-hidden="true"><i class="fa-solid fa-arrows-up-down"></i></div>
+                    <div class="layer l3" tabindex="0">
+                        <strong>Application Layer</strong>
+                        <span>PrismLink Core Service &middot; OpenUSD Operations</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <canvas id="footer-stars" aria-hidden="true"></canvas>
+        <div class="content-wrap">
+            <h2>Let's Keep in Touch!</h2>
+            <div class="contact-info">
+                <a href="mailto:prismlink@gmail.com"><i class="fa-solid fa-envelope"></i> Email</a>
+                <a href="https://www.linkedin.com/in/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+                <a href="https://github.com//" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+            </div>
+            <p>Copyright <i class="fa-regular fa-copyright"></i> 2026 by PrismLink Group</p>
+        </div>
+    </footer>
+
+    <dialog id="lightbox" aria-label="Enlarged image"><img src="" alt=""><p>Click anywhere or press Esc to close</p></dialog>
+
+    <script src="js/script.js"></script>
+    <script src="js/documentation.js"></script>
+</body>
+</html>

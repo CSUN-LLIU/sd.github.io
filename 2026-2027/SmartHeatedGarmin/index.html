@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smart Heated Garmin</title>
+    <meta name="description" content="The Smart Heated Garment Project aims to develop a mobile application for a heated garment designed to provide warmth and comfort, especially for people with arthritis and older adults. The app will allow users to control different heating zones on a garment based on their individual needs. Our goal is to create a simple and accessible application that allows users to personalize their heating experience during everyday activities.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l12 26H4z' fill='%238627a6'/%3E%3C/svg%3E">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Charis+SIL:wght@400;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div id="progress" aria-hidden="true"></div>
+
+    <nav aria-label="Main">
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+        <div class="nav-links" id="nav-links">
+            <a href="#home">Home</a>
+            <a href="#workflow">Prototype Design</a>
+            <a href="#futurework">Final Presentation</a>
+            <a href="Documentation.html">Final Project Report</a>
+            <a href="#contact">Posters/Videos</a>
+            <a href="Team.html" target="_blank" rel="noopener noreferrer" title="Team Members">Meet our team</a>
+           
+        </div>
+    </nav>
+
+    <header id="home">
+        <canvas id="constellation" aria-hidden="true"></canvas>
+        <div class="glow" aria-hidden="true"></div>
+        <div class="content-wrap hero-grid">
+            <div class="hero-text">
+                <h1>SmartHeatedGarmin</h1>
+                <h2>Smart Temperature Technology for Everyday Comfort</h2>                
+                <p>
+                    The Smart Heated Garment Project aims to develop a mobile application for a heated garment designed to provide warmth and comfort, especially for people with arthritis and older adults. The app will allow users to control different heating zones on a garment based on their individual needs. Our goal is to create a simple and accessible application that allows users to personalize their heating experience during everyday activities.
+                </p>
+                <div class="actions">
+                    <a class="btn btn-ghost" href="Team.html" target="_blank" rel="noopener noreferrer">Meet our team</a>
+                </div>
+            </div>
+            <div class="logo-wrap">
+                <img src="images/prismlink image.png" alt="PrismLink logo: a glowing prism" class="profile-img" width="1362" height="1155">
+            </div>
+        </div>
+    </header>
+
+
+    <footer id="contact">
+        <canvas id="footer-stars" aria-hidden="true"></canvas>
+        <div class="content-wrap">
+
+            <h2>Let's Keep in Touch!</h2>
+
+            <div class="contact-info">
+                <a href="mailto:prismlink@gmail.com">
+                    <i class="fa-solid fa-envelope"></i> Email
+                </a>
+
+                <a href="https://www.linkedin.com/in/" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-linkedin"></i> LinkedIn
+                </a>
+
+                <a href="https://github.com//" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-github"></i> GitHub     <!--adding FONT AWESOME ICON for GITHUB-->
+                </a>
+            </div>
+
+            <p>Copyright <i class="fa-regular fa-copyright"></i> 2026 by PrismLink Group</p>
+
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
