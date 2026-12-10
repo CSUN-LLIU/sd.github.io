@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Documentation | PrismLink</title>
+    <title>Project Artifacts | Smart Heated Garmin</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l12 26H4z' fill='%238627a6'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,11 +18,10 @@
         <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
         <div class="nav-links" id="nav-links">
             <a href="index.html#home">Home</a>
-            <a href="index.html#workflow">Work flow</a>
-            <a href="index.html#futurework">Future work</a>
+            <a href="index.html#workflow">Prototype Design</a>
+            <a href="index.html#futurework">Final Presentation</a>
             <a href="Documentation.html" aria-current="true">Documentation</a>
-            <a href="index.html#contact">Contact us</a>
-            <a href="Team.html" target="_blank" rel="noopener noreferrer" title="Team Members">Meet our team</a>
+            <a href="Team.html" title="Team Members">Meet our team</a>
         </div>
     </nav>
 
@@ -31,13 +30,14 @@
         <div class="glow" aria-hidden="true"></div>
         <div class="content-wrap">
             <div class="hero-text">
-                <h1>Documentation</h1>
-                <p>How PrismLink is put together: the system architecture, how the parts talk to each other, the editor interface and the AI safety workflow.</p>
+                <h1>Project Artifacts</h1>
+                <p>How the Smart Heated Garmin was created.</p>
                 <div class="jump" role="navigation" aria-label="On this page">
                     <a href="#architecture">System architecture</a>
                     <a href="#uml">UML design</a>
+                    <a href="#data"> Data Decomposition: Relational </a>
+                    <a href="#er"> Data Decomposition: ER Diagram</a>
                     <a href="#ui">Interface &amp; safety</a>
-                    <a href="#pattern">Architectural pattern</a>
                 </div>
             </div>
         </div>
@@ -46,11 +46,11 @@
     <main>
         <section id="architecture" class="doc">
             <div class="content-wrap">
-                <h2>PrismLink System Architecture</h2>
-                <p>The Unreal Engine process (editor and PrismLink plugin) talks to the standalone PrismLink Core Service through a local communication API. The core service connects to the OpenAI API and to persistent data.</p>
+                <h2>Smart Heated Garmin's System Architecture</h2>
+                <p> The Smart Heated Garmin system consists of a mobile application, garment control unit, temperature sensors, heating zones, and a power supply. The mobile application communicates with the garment control unit by sending heating commands and receiving status information. The control unit manages each heating zone and uses feedback from the temperature sensors to help regulate the garment’s temperature.</p>
                 <figure class="figure">
                     <button type="button" aria-label="Enlarge the system architecture diagram">
-                        <img src="images/PrismLink_Architecture_Diagram_White.png" alt="PrismLink system architecture: user, Unreal Engine process with the PrismLink plugin, local communication API, PrismLink core service, OpenAI API and persistent data">
+                        <img src="images/System Architecture.png" alt="System Architecture">
                     </button>
                     <figcaption>Click the diagram to enlarge it.</figcaption>
                 </figure>
@@ -64,6 +64,32 @@
                 <figure class="figure">
                     <button type="button" aria-label="Enlarge the UML diagram">
                         <img src="images/User_UML_Diagram.png" alt="UML diagram with the participants User, Unreal Plugin, Local API, Core Service and USD Stage">
+                    </button>
+                    <figcaption>Click the diagram to enlarge it.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="data" class="doc alt">
+            <div class="content-wrap">
+                <h2> Data Decomposition: Relational Schema</h2>
+                <p>The database will use primary and foreign keys to organize relationships between user and garment data. It will also store each user’s individual heating preferences. A database implementation may be added in the future to support these features.</p>
+                <figure class="figure">
+                    <button type="button" aria-label="Enlarge the Relational Schema">
+                        <img src="images/RelationalSchema.png" alt="Relational Schema">
+                    </button>
+                    <figcaption>Click the diagram to enlarge it.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="er" class="doc alt">
+            <div class="content-wrap">
+                <h2> Data Decomposition: ER Diagram</h2>
+                <p>The system will store user and garment information while allowing users to control independent heating zones. It will save individual heating preferences and support multiple garments. The design can also be expanded in the future to include additional heating zones.</p>
+                <figure class="figure">
+                    <button type="button" aria-label="Enlarge the UML diagram">
+                        <img src="images/ER Diagram.png" alt="Relational Schema">
                     </button>
                     <figcaption>Click the diagram to enlarge it.</figcaption>
                 </figure>
@@ -110,28 +136,6 @@
             </div>
         </section>
 
-        <section id="pattern" class="doc">
-            <div class="content-wrap">
-                <h2>Architectural Pattern</h2>
-                <h3>Layered, Client-Service Architecture</h3>
-                <div class="layers">
-                    <div class="layer l1" tabindex="0">
-                        <strong>Presentation Layer</strong>
-                        <span>Unreal Editor Plugin &amp; User Interface</span>
-                    </div>
-                    <div class="link" aria-hidden="true"><i class="fa-solid fa-arrows-up-down"></i></div>
-                    <div class="layer l2" tabindex="0">
-                        <strong>Communication Layer</strong>
-                        <span>Local API &middot; JSON Requests &amp; Responses</span>
-                    </div>
-                    <div class="link" aria-hidden="true"><i class="fa-solid fa-arrows-up-down"></i></div>
-                    <div class="layer l3" tabindex="0">
-                        <strong>Application Layer</strong>
-                        <span>PrismLink Core Service &middot; OpenUSD Operations</span>
-                    </div>
-                </div>
-            </div>
-        </section>
     </main>
 
     <footer id="contact">

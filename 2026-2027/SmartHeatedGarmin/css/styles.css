@@ -13,7 +13,7 @@ Violet:    #8627a6   Lilac (on dark): #d9b3ff
 Prism gradient: orange > pink > violet > blue (from the logo)
 ========================== */
 :root { 
-    --navy: #1B365D; 
+    --navy: #6e7b90; 
     --blue: #4A90E2; 
     --violet: #8627a6; 
     --lilac: #d9b3ff;
@@ -185,6 +185,15 @@ header h2 {
     gap: 14px; 
     margin-top: 28px; }
 
+.app {
+    position: sticky;
+    flex-wrap: wrap;
+    gap: 14px;
+    top: 100px;
+    margin-top: 28px;
+    align-self: start;
+}
+
 .btn { 
     padding: 12px 24px; 
     border-radius: 8px; 
@@ -224,6 +233,27 @@ header h2 {
 { 
 animation-delay: .36s; 
 } 
+.hero-visual {
+    position: sticky;
+    top: 100px;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.hero-visual img {
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    border-radius: 16px;
+}
+
+.app {
+    display: flex;
+    justify-content: center;
+}
 
 .logo-wrap { animation-delay: .2s; }
 
@@ -540,9 +570,7 @@ img.avatar {
     display: block; 
     object-fit: cover; 
     background: none; 
-    border: 3px solid transparent;
-    background: 
-    linear-gradient(#fff, #fff) padding-box, var(--prism) border-box; 
+    border: 3px 
 }
 
 .member h3 { margin: 0; } .member p { margin: 4px auto 0; color: #5a6578; }
