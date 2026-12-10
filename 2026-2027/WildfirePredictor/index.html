@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>California Wildfire Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html">California Wildfire <span>Predictor</span></a>
+      <button class="menu-btn" aria-label="Menu">&#9776;</button>
+      <ul class="nav-links">
+        <li><a class="active" href="index.html">Home</a></li>
+        <li><a href="team.html">Team Members</a></li>
+        <li><a href="artifacts.html">Project Artifacts</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <p class="course">COMP 490/L Senior Design Project &middot; CSUN</p>
+      <h1>California Wildfire Predictor</h1>
+      <p class="tagline">Built on FireScope. We are adding ground-sensor data to a wildfire risk map of California.</p>
+      <a class="btn" href="#synopsis">Project Synopsis</a>
+      <a class="btn outline" href="team.html">Meet the Team</a>
+    </div>
+  </section>
+
+  <section class="section" id="synopsis">
+    <div class="container">
+      <h2>Project Synopsis</h2>
+
+      <div class="split">
+        <div>
+          <h3>What is the problem being addressed?</h3>
+          <p>In California, wildfires are a serious threat to people's lives, homes and communities. Most wildfire prediction tools only look at part of the picture. Short term predictors, like the ones from the US Forest Service, focus on weather, moisture and terrain, but they don't use a location's fire history. Long term predictors, like the CAL FIRE maps, use fire history, vegetation and terrain with a 30 to 50 year outlook. They show what an area is generally like, but not its daily conditions.</p>
+          <p>These systems also depend on weather, satellite and other regional data, which may not reflect what is actually happening on the ground at a specific location. This makes it hard for fire agencies, emergency planners and communities to judge wildfire risk, especially when local conditions change.</p>
+        </div>
+        <figure>
+          <img src="images/firescope-map.png" alt="FireScope risk zone map of California">
+          <figcaption>The current FireScope risk map. Source: firescope.dev</figcaption>
+        </figure>
+      </div>
+
+      <div class="split idea">
+        <div>
+          <h3>What is our project idea and how will it work?</h3>
+          <p>Our project extends FireScope, an existing wildfire prediction system that was developed by a previous CSUN team. FireScope already combines weather, vegetation, elevation and historical wildfire data into one risk prediction and shows it on an interactive map of California. Our idea is to add local ground-sensor data to it, so that the prediction reflects both the historical data and the conditions measured on site.</p>
+          <p>We are building a pipeline that collects readings from Campbell Scientific dataloggers through LoggerNet files, checks and standardizes them, and stores them in the FireScope database. The backend then makes the readings available to the prediction model and to the map, where every value is labeled as a sensor reading or a forecast. We reuse the existing frontend, backend and database, so the current predictions keep working while the new data source is added.</p>
+          <p>The system has four components:</p>
+          <ol class="components">
+            <li><strong>Data ingestion and processing.</strong> A scheduled Python job that gets weather, vegetation and fire data from the existing sources and imports the ground-sensor files. Each file is parsed, validated and stored, and running the job again never creates duplicate readings.</li>
+            <li><strong>Feature preparation and model training.</strong> An offline Python process that cleans the stored data, prepares daily features like temperature, humidity and wind, and trains and evaluates the wildfire risk model.</li>
+            <li><strong>Backend API.</strong> A Python/Flask server that reads the database and the trained model, runs predictions and returns the risk and sensor conditions as JSON.</li>
+            <li><strong>FireScope web interface.</strong> A React and TypeScript application with an interactive map that shows risk levels, sensor sites, readings and alerts on a computer or a phone.</li>
+          </ol>
+        </div>
+        <figure>
+          <a href="images/architecture.png"><img src="images/architecture.png" alt="FireScope system architecture diagram"></a>
+          <figcaption>System architecture with the ground-sensor extension</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="vision">
+    <div class="container">
+      <h2>Revised Project Vision Statement</h2>
+      <p class="vision-text">Our vision is to improve wildfire risk prediction by incorporating local ground-sensor data into the existing FireScope system.</p>
+      <div class="grid three">
+        <div class="card">
+          <h4>Current system</h4>
+          <p>FireScope relies on weather, vegetation and environmental data to predict wildfire risk.</p>
+        </div>
+        <div class="card">
+          <h4>The problem</h4>
+          <p>Existing data may not accurately reflect localized ground conditions.</p>
+        </div>
+        <div class="card">
+          <h4>Our vision</h4>
+          <p>Provide more localized and reliable wildfire risk assessments using ground-sensor data.</p>
+        </div>
+      </div>
+      <p>The project is designed to support fire agencies, emergency planners and communities in understanding wildfire risk. It can help them identify higher risk areas and make more informed preparedness decisions before a wildfire occurs.</p>
+    </div>
+  </section>
+
+  <section class="section" id="requirements">
+    <div class="container">
+      <h2>Project Requirements</h2>
+      <div class="grid two">
+        <div class="card">
+          <h3>Functional Requirements</h3>
+          <ul>
+            <li>Show wildfire risk levels across California on an interactive map.</li>
+            <li>Allow users to search for locations and view wildfire risk information.</li>
+            <li>Collect and process weather, vegetation, and historical wildfire data.</li>
+            <li>Incorporate ground-level sensor readings to improve wildfire predictions.</li>
+            <li>Provide location-based wildfire risk information and alerts.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Non-Functional Requirements</h3>
+          <ul>
+            <li>The application should be simple to navigate and work well on computers and mobile devices.</li>
+            <li>The system should provide reliable information and continue working when some data is missing or unavailable.</li>
+            <li>Users should be able to search for locations and view risk information without long waits.</li>
+            <li>The application should keep users' personal information safe through secure sign-ins and careful data handling.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="sub">Updated requirements for ground-sensor data</h3>
+      <div class="grid three">
+        <div class="card">
+          <h4>Data ingestion</h4>
+          <p>Accept and process environmental data from ground-sensor sources.</p>
+        </div>
+        <div class="card">
+          <h4>Data quality</h4>
+          <p>Validate and standardize incoming sensor data before integration.</p>
+        </div>
+        <div class="card">
+          <h4>Compatibility</h4>
+          <p>Support additional data without disrupting existing wildfire prediction functionality.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <h2>Team Members</h2>
+      <ul class="team-names">
+        <li>Marcos Cortez</li>
+        <li>Aleksandar Hristov</li>
+        <li>Serj Artuni</li>
+        <li>Tewodros Asres</li>
+        <li>Steven Pais</li>
+      </ul>
+      <a class="btn" href="team.html">Meet the Team</a>
+      <a class="btn" href="artifacts.html">Project Artifacts</a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>California Wildfire Predictor &middot; COMP 490/L Senior Design, California State University, Northridge, 2026-2027</p>
+      <p>Sponsor: Trinity Consultants &middot; Instructor: Dr. Li Liu &middot; Webmaster: Aleksandar Hristov</p>
+      <p class="credit">Header photo: Post Fire, Los Angeles County, June 2024. InciWeb, public domain.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
