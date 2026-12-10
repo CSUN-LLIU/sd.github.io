@@ -185,15 +185,6 @@ header h2 {
     gap: 14px; 
     margin-top: 28px; }
 
-.app {
-    position: sticky;
-    flex-wrap: wrap;
-    gap: 14px;
-    top: 100px;
-    margin-top: 28px;
-    align-self: start;
-}
-
 .btn { 
     padding: 12px 24px; 
     border-radius: 8px; 
@@ -566,11 +557,14 @@ footer .content-wrap { position: relative; z-index: 1; }
     font-size: 2rem; 
 }
 
-img.avatar { 
-    display: block; 
-    object-fit: cover; 
-    background: none; 
-    border: 3px 
+img.avatar {
+    width: 150px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: none;
+    display: block;
+    margin: 0 auto 14px;
 }
 
 .member h3 { margin: 0; } .member p { margin: 4px auto 0; color: #5a6578; }
@@ -716,8 +710,6 @@ header.doc-hero {
     background: #fff; 
     border-radius: 14px; 
     padding: 14px; 
-    border-top: 4px solid transparent; 
-    border-image: var(--prism) 1;
     box-shadow: 0 2px 6px rgba(0, 0, 0, .1), 
     0 24px 54px -16px rgba(27, 54, 93, .45); 
     }
