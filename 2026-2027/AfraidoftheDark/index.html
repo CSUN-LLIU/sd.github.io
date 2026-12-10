@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Afraid of the Dark | Home</title>
+  <meta name="description" content="Afraid of the Dark is a 2D psychological horror puzzle game built in GameMaker by a CSUN senior design team.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0508'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23e8b04a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <div class="grid" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="index.html">Afraid of the Dark</a>
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="team.html">Team</a>
+      <a href="artifacts.html">Project Artifacts</a>
+      <a href="index.html#feedback">Feedback</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <p class="eyebrow">COMP 490 &middot; Senior Design I &middot; CSUN &middot; Fall 2026</p>
+      <h1>Afraid of<br><span class="flicker">the Dark</span></h1>
+      <p class="tagline">A 2D psychological horror puzzle game where light is the only thing keeping you safe.</p>
+      <div class="buttons">
+        <a class="btn primary" href="#synopsis">Read the synopsis</a>
+        <a class="btn" href="team.html">Meet the team</a>
+      </div>
+      <p class="hint">Move your mouse around. It's dark in here.</p>
+    </section>
+
+    <section id="synopsis" class="section reveal">
+      <h2>Project synopsis</h2>
+
+      <h3 class="sub">The problem</h3>
+      <p class="lead">Many horror games depend on combat and jumpscares to scare players, and they spend very little time on slow tension and storytelling. Players who enjoy a creeping sense of dread, a mystery to solve, and a story that unfolds as they explore have fewer games to choose from, especially games that are short enough to play in one sitting.</p>
+
+      <h3 class="sub">Our project idea and how it works</h3>
+      <p class="lead">Afraid of the Dark is a 2D psychological horror puzzle game for Windows and Mac. The player explores dark rooms with a flashlight, and the light is the most important tool in the game: it reveals clues, shows hidden monsters, and keeps threats away. The player solves puzzles to unlock doors and move through connected levels, while monsters patrol, notice the player, and give chase. Progress is saved at checkpoints on the player's own computer, so a session of 15 to 60 minutes can be paused and continued later.</p>
+      <p class="lead">The game is built in <strong>GameMaker</strong> with GML and runs as <strong>one executable</strong>. It is made of six modules that work together every frame: Player Controller, Enemy AI and Combat, Puzzle and Interaction, Level Management, Lighting and Visibility, and UI and Menu System. A Save System stores progress and settings in local files, and optional two-player co-op is planned as a stretch goal.</p>
+
+      <div class="two media">
+        <figure class="shot">
+          <!-- TODO: replace assets/gameplay-placeholder.png with a real screenshot of the game (keep the same file name, or edit the name here) -->
+          <img src="assets/gameplay-placeholder.png" alt="Placeholder for a gameplay screenshot of the flashlight revealing a monster.">
+          <figcaption>Flashlight prototype (screenshot coming soon)</figcaption>
+        </figure>
+        <figure class="shot light">
+          <a href="assets/architecture-diagram.png" target="_blank" rel="noopener">
+            <img src="assets/architecture-diagram.png" alt="Architecture diagram: the player uses the GameMaker game application, which contains six modules and connects to the save system and optional co-op.">
+          </a>
+          <figcaption>System architecture (click to open full size)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="vision" class="section reveal">
+      <h2>Our vision</h2>
+      <p class="lead">We are building a horror game that scares through atmosphere, mystery, and puzzles instead of combat and jumpscares, where the flashlight is the player's only tool and a full playthrough fits in one sitting.</p>
+      <div class="buttons">
+        <a class="btn primary" href="vision.html">Read the vision statement</a>
+        <a class="btn" href="requirements.html">See the requirements</a>
+      </div>
+    </section>
+
+    <section id="features" class="section reveal">
+      <h2>Key features</h2>
+      <div class="grid-cards">
+        <article class="card"><h3>Light is your lifeline</h3><p>You only see what your flashlight touches, and monsters react to it.</p></article>
+        <article class="card"><h3>Unique monsters</h3><p>Each enemy patrols, notices you, chases, and attacks in its own way.</p></article>
+        <article class="card"><h3>Puzzle solving</h3><p>Find clues, enter codes, and unlock doors to keep moving.</p></article>
+        <article class="card"><h3>Connected levels</h3><p>Rooms and levels link together to tell the story.</p></article>
+        <article class="card"><h3>Saved progress</h3><p>Checkpoints save your game locally, so you can stop and come back.</p></article>
+        <article class="card dim"><h3>Optional co-op</h3><p>Stretch goal. The full game works on its own without it.</p></article>
+      </div>
+    </section>
+
+    <section id="progress" class="section reveal">
+      <h2>Progress</h2>
+      <ol class="timeline">
+        <li>
+          <h3>Sprint 1 &middot; Oct 14 &ndash; Oct 27</h3>
+          <p>Set up the team's GitHub repository and sprint tracker, and started the first tasks in GameMaker.</p>
+        </li>
+        <li>
+          <h3>Prototype built</h3>
+          <p>Monster visibility: when the flashlight shines on a monster, it becomes visible.</p>
+        </li>
+        <li class="next">
+          <h3>Up next</h3>
+          <p>Puzzles, enemy behavior, levels, and saving.</p>
+        </li>
+      </ol>
+      <p class="note">Playable demo coming soon.</p>
+    </section>
+
+    <section id="feedback" class="section reveal">
+      <h2>Tell us what you think</h2>
+      <p class="lead">Have a suggestion or a question? We'd love to hear it.</p>
+      <div class="buttons">
+        <!-- TODO: replace the # below with your Google Form link -->
+        <a class="btn primary" href="#" id="survey-link">Take the feedback survey</a>
+        <a class="btn" href="mailto:afraidofthedarkteam@gmail.com">afraidofthedarkteam@gmail.com</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Afraid of the Dark team &middot; California State University, Northridge &middot; Webmaster: Lillian Foster</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

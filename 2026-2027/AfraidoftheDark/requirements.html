@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Afraid of the Dark | Project Requirements</title>
+  <meta name="description" content="Functional and non-functional requirements for Afraid of the Dark.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0508'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23e8b04a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <div class="grid" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="index.html">Afraid of the Dark</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="team.html">Team</a>
+      <a href="artifacts.html" aria-current="page">Project Artifacts</a>
+      <a href="index.html#feedback">Feedback</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="section page-head">
+      <p class="eyebrow">Project artifact</p>
+      <h1 class="page-title">Project requirements</h1>
+      <p class="lead">What the game must do and how well it must do it. Priority: Must = required for the final game, Should = important, Could = stretch goal.</p>
+    </section>
+
+    <section class="section tight">
+      <!-- TODO: replace or edit these requirements to match your team's final requirements document -->
+      <h2 class="mini">Functional requirements</h2>
+      <div class="reqs">
+        <div class="req"><span class="rid">FR-1</span><p>The player can move through 2D rooms using the keyboard.</p><span class="pri must">Must</span></div>
+        <div class="req"><span class="rid">FR-2</span><p>The player has a flashlight that follows the aim direction and lights only part of the room.</p><span class="pri must">Must</span></div>
+        <div class="req"><span class="rid">FR-3</span><p>Monsters and clues are revealed only when the flashlight shines on them.</p><span class="pri must">Must</span></div>
+        <div class="req"><span class="rid">FR-4</span><p>Monsters patrol, notice the player, chase, and attack, and the light can keep them away.</p><span class="pri must">Must</span></div>
+        <div class="req"><span class="rid">FR-5</span><p>The player can interact with objects, collect items, and enter codes to solve puzzles.</p><span class="pri must">Must</span></div>
+        <div class="req"><span class="rid">FR-6</span><p>Solving a puzzle unlocks doors that connect rooms and levels.</p><span class="pri must">Must</span></div>
+        <div class="req"><span class="rid">FR-7</span><p>The game loads levels in order and moves the player between connected rooms.</p><span class="pri must">Must</span></div>
+        <div class="req"><span class="rid">FR-8</span><p>The game saves progress at checkpoints in local files, and the player can continue a saved game.</p><span class="pri must">Must</span></div>
+        <div class="req"><span class="rid">FR-9</span><p>The game has a main menu with start, continue, settings, and quit, plus a pause menu.</p><span class="pri must">Must</span></div>
+        <div class="req"><span class="rid">FR-10</span><p>The player has a health or lives system, and a game over screen lets them retry from the last checkpoint.</p><span class="pri must">Must</span></div>
+        <div class="req"><span class="rid">FR-11</span><p>The player can change volume and other basic settings, and the settings are saved.</p><span class="pri should">Should</span></div>
+        <div class="req"><span class="rid">FR-12</span><p>Two players can play together in optional co-op mode.</p><span class="pri could">Could</span></div>
+      </div>
+
+      <h2 class="mini">Non-functional requirements</h2>
+      <div class="reqs">
+        <div class="req"><span class="rid">NFR-1</span><p>The game runs as a single executable on Windows and Mac with no separate install steps.</p><span class="pri must">Must</span></div>
+        <div class="req"><span class="rid">NFR-2</span><p>The game holds a steady frame rate during normal play on a typical student laptop.</p><span class="pri must">Must</span></div>
+        <div class="req"><span class="rid">NFR-3</span><p>A saved game loads in a few seconds, and a failed save never corrupts an existing save file.</p><span class="pri must">Must</span></div>
+        <div class="req"><span class="rid">NFR-4</span><p>A new player can learn the controls and goal within the first few minutes, without a manual.</p><span class="pri should">Should</span></div>
+        <div class="req"><span class="rid">NFR-5</span><p>Each module (player, enemy, puzzle, level, lighting, UI) is separate, so one can be changed without breaking the others.</p><span class="pri should">Should</span></div>
+        <div class="req"><span class="rid">NFR-6</span><p>A full playthrough takes about 15 to 60 minutes.</p><span class="pri should">Should</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Afraid of the Dark team &middot; California State University, Northridge &middot; Webmaster: Lillian Foster</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
