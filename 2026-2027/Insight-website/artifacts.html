@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Project Artifacts</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .list li:nth-child(-n+3) {
+            border-left: 4px solid #39834a;
+        }
+
+        .list li {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+        }
+
+        .pdf-toggle {
+            justify-self: end;
+            cursor: pointer;
+            color: inherit;
+            text-decoration: underline;
+            margin-left: 15px;
+        }
+
+        .pdf-toggle:hover {
+            opacity: 0.7;
+        }
+
+        .pdf-viewer {
+            grid-column: 1 / -1;
+            width: 100%;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition:
+                max-height 0.5s ease,
+                opacity 0.35s ease,
+                padding 0.5s ease;
+            padding: 0;
+        }
+
+        .pdf-viewer.open {
+            max-height: 850px;
+            opacity: 1;
+            padding: 15px 0 20px;
+        }
+
+        .pdf-viewer iframe {
+            display: block;
+            width: 100%;
+            height: 750px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background: white;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a class="logo" href="index.html">
+            <img src="images/glasses.png" alt="">
+            <span>insight.</span>
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="team.html">Team</a>
+            <a href="artifacts.html" aria-current="page">
+                Project Artifacts
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" style="padding-bottom: 0;">
+
+            <h2 style="font-size: 2.5rem; margin: 0;">
+                Project Artifacts
+            </h2>
+
+            <p>
+                Development and research documents.
+                Links will be added as each is completed.
+            </p>
+
+        </section>
+
+        <ul class="list">
+
+            <li>
+                Problem Statement
+
+                <a href="#" class="pdf-toggle"
+                   onclick="togglePDF(event, 'pdf1')">
+                    View PDF
+                </a>
+
+                <div class="pdf-viewer" id="pdf1">
+                    <iframe
+                        src="artifacts/ProblemStatement.pdf#navpanes=0&view=FitH"
+                        title="Problem Statement PDF">
+                    </iframe>
+                </div>
+            </li>
+
+            <li>
+                Project Plan
+
+                <a href="#" class="pdf-toggle"
+                   onclick="togglePDF(event, 'pdf2')">
+                    View PDF
+                </a>
+
+                <div class="pdf-viewer" id="pdf2">
+                    <iframe
+                        src="artifacts/ProjectPlan.pdf#navpanes=0&view=FitH"
+                        title="Project Plan PDF">
+                    </iframe>
+                </div>
+            </li>
+
+            <li>
+                Architecture and Data Decomposition
+
+                <a href="#" class="pdf-toggle"
+                   onclick="togglePDF(event, 'pdf3')">
+                    View PDF
+                </a>
+
+                <div class="pdf-viewer" id="pdf3">
+                    <iframe
+                        src="artifacts/Architecture.pdf#navpanes=0&view=FitH"
+                        title="Architecture and Data Decomposition PDF">
+                    </iframe>
+                </div>
+            </li>
+
+            <li>
+                Prototype Design
+                <span>[link coming soon]</span>
+            </li>
+
+            <li>
+                Final Presentation
+                <span>[link coming soon]</span>
+            </li>
+
+            <li>
+                Final Project Report
+                <span>[link coming soon]</span>
+            </li>
+
+            <li>
+                Posters
+                <span>[link coming soon]</span>
+            </li>
+
+            <li>
+                Videos
+                <span>[link coming soon]</span>
+            </li>
+
+        </ul>
+    </main>
+
+    <footer>
+        COMP 490 Senior Design &middot;
+        Insight &middot;
+        Fall 2026
+    </footer>
+
+    <script>
+        function togglePDF(event, id) {
+            event.preventDefault();
+
+            const selectedPDF = document.getElementById(id);
+
+            const isCurrentlyOpen =
+                selectedPDF.classList.contains('open');
+
+            document.querySelectorAll('.pdf-viewer').forEach(pdf => {
+                pdf.classList.remove('open');
+            });
+
+            if (!isCurrentlyOpen) {
+                selectedPDF.classList.add('open');
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Team</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .team {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            margin-top: 32px;
+            margin-bottom: 48px;
+        }
+
+        .team .member {
+            display: flex;
+            align-items: flex-start;
+            gap: 24px;
+        }
+
+        .team .member img {
+            width: 150px;
+            height: 200px;
+            flex-shrink: 0;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .team .member h3 {
+            margin: 0 0 4px;
+        }
+
+        .team .member p {
+            margin: 0 0 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a class="logo" href="index.html">
+            <img src="images/glasses.png" alt="">
+            <span>insight.</span>
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="team.html" aria-current="page">Team</a>
+            <a href="artifacts.html">Project Artifacts</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" style="padding-bottom: 0;">
+
+            <h2 style="font-size: 2.5rem; margin: 0;">
+                Our Team
+            </h2>
+
+            <p>
+                Webmaster:
+                <span class="webmaster">Winter</span>
+            </p>
+
+        </section>
+
+        <div class="team">
+
+            <div class="member">
+
+                <img src="images/winter.jpeg" alt="Photo of Winter" width="150" height="200">
+
+                <div>
+                    <h3>Winter Tomas</h3>
+                    <p class="role">Webmaster</p>
+                    <p>I am interested in database management and enjoy learning how software systems work together.</p>
+                </div>
+
+            </div>
+
+
+            <div class="member">
+
+                <img src="images/cobe.jpg" alt="Photo of Cobe" width="150" height="200">
+
+                <div>
+                    <h3>Cobe Harvey</h3>
+                    <p class="role">Group member</p>
+                    <p>A few things I’m passionate about include cybersecurity, investing, being active and acquiring new skills.</p>
+                </div>
+
+            </div>
+
+
+            <div class="member">
+
+                <img src="images/ivan.jpg" alt="Photo of Ivan" width="150" height="200">
+
+                <div>
+                    <h3>Ivan Estrada</h3>
+                    <p class="role">Group member</p>
+                    <p>I’m a computer science student with experience in web and AI development.</p>
+                </div>
+
+            </div>
+
+
+            <div class="member">
+
+                <img src="images/isaiah.jpg" alt="Photo of Isaiah" width="150" height="200">
+
+                <div>
+                    <h3>Isaiah Gamboa</h3>
+                    <p class="role">Group member</p>
+                    <p>I find everything about technology interesting especially how software and hardware can work together to give users something cool to use.</p>
+                </div>
+
+            </div>
+
+
+            <div class="member">
+
+                <img src="images/angela.jpeg" alt="Photo of Angela" width="150" height="200">
+
+                <div>
+                    <h3>Angela Ho</h3>
+                    <p class="role">Team Captain</p>
+                    <p>I'm passionate about web design and frontend development, and I love turning ideas into clean, interactive experiences.</p>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        CSUN Senior Design &middot;
+        Insight &middot;
+        Fall 2026 - Spring 2027
+    </footer>
+
+</body>
+</html>
